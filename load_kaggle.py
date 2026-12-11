@@ -3,7 +3,7 @@ import numpy as np
 from sqlalchemy import create_engine, text
 
 # PostgreSQL Bağlantı Bilgisi 
-DB_URL = "postgresql://postgres:SIFRENIZ@localhost:5432/ecommerce_rec_db"
+DB_URL = "postgresql://postgres:12345@db:5432/ecommerce_rec_db"
 engine = create_engine(DB_URL)
 
 # 1. Kaggle CSV dosyasını oku

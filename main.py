@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
 
 # 1. PostgreSQL Bağlantısı 
-DB_URL = "postgresql://postgres:SIFRENIZ@localhost:5432/ecommerce_rec_db"
+DB_URL = "postgresql://postgres:12345@db:5432/ecommerce_rec_db"
 engine = create_engine(DB_URL)
 
 def run_recommendation_pipeline():
