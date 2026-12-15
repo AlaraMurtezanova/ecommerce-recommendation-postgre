@@ -15,7 +15,8 @@ Bu proje, Veritabanı Yönetim Sistemleri dersi kapsamında **PostgreSQL 18** il
    ```bash
    pip install pandas scikit-learn sqlalchemy "psycopg[binary]" numpy
    ```
-3. `load_kaggle.py` ve `main.py` dosyalarındaki `SIFRENIZ` alanını kendi PostgreSQL şifrenizle güncelleyin.
+3. Veritabanı bağlantısı için varsayılan kullanıcı adı **`postgres`** ve şifre **`12345`** olarak ayarlanmıştır (Docker ile çalıştırırken hiçbir şifre değişikliği yapmadan doğrudan **`docker compose up`** komutuyla sistemi başlatabilirsiniz).
+
 4. Verileri yükleyin ve modeli çalıştırın:
    ```bash
    python load_kaggle.py
