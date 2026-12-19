@@ -8,7 +8,6 @@ st.set_page_config(page_title="E-Ticaret Ürün Öneri Sistemi", page_icon="🛍
 st.title("🛍️ E-Ticaret Kişiselleştirilmiş Ürün Öneri Sistemi")
 st.markdown("PostgreSQL & Python (Kosinüs Benzerliği) tabanlı gerçek zamanlı öneri arayüzü")
 
-# Hem Docker içinden hem bilgisayardan otomatik bağlanabilmesi için:
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "5433" if DB_HOST == "localhost" else "5432")
 DB_URL = f"postgresql://postgres:12345@{DB_HOST}:{DB_PORT}/ecommerce_rec_db"
@@ -50,6 +49,26 @@ with col2:
     """
     oneri_df = pd.read_sql(oneri_query, engine)
     st.dataframe(oneri_df, use_container_width=True, hide_index=True)
+
+st.divider()
+st.subheader("📈 Görsel Analiz ve Grafikler")
+g1, g2 = st.columns(2)
+
+with g1:
+    st.markdown("**En Popüler İlk 5 Ürün Kategorisi**")
+    kat_df = pd.read_sql(
+        'SELECT SPLIT_PART(category, \'|\', 1) AS "Kategori", COUNT(*) AS "Ürün Sayısı" FROM products GROUP BY 1 ORDER BY 2 DESC LIMIT 5',
+        engine,
+    )
+    st.bar_chart(kat_df.set_index("Kategori"))
+
+with g2:
+    st.markdown("**Şehirlere Göre Müşteri Dağılımı**")
+    sehir_df = pd.read_sql(
+        'SELECT city AS "Şehir", COUNT(*) AS "Müşteri Sayısı" FROM users GROUP BY city ORDER BY COUNT(*) DESC',
+        engine,
+    )
+    st.bar_chart(sehir_df.set_index("Şehir"))
 
 st.divider()
 st.subheader("📊 Genel Sistem Özeti")
