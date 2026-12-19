@@ -19,6 +19,12 @@ services:
   app:
     build: .
     container_name: ecommerce_ml_app
+    ports:
+      - "8501:8501"
     depends_on:
       db:
         condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+    command: sh -c "python load_kaggle.py && python main.py && streamlit run app_ui.py --server.port=8501 --server.address=0.0.0.0"
